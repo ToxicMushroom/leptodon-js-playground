@@ -13,6 +13,7 @@
   "dependencies": {
     "compression": "^1.8.1",
     "express": "^5.2.1",
+    "rust-wasm-lib": "link:../rust-wasm-lib/pkg",
     "sirv": "^3.0.2",
     "vue": "^3.5.42"
   },

@@ -1,0 +1,35 @@
+[config]
+skip_core_tasks = true
+default_to_workspace = false
+
+[tasks.leptodon-tailwind]
+command = "cargo"
+args = ["run", "--quiet", "--manifest-path", "rust-wasm-lib/Cargo.toml", "--bin", "leptodon-tailwind", "--", "vue-app/.tailwind"]
+
+[tasks.build-wasm]
+command = "wasm-pack"
+args = ["build", "rust-wasm-lib", "--target", "web", "--release", "--out-dir", "pkg"]
+
+[tasks.install]
+dependencies = ["build-wasm"]
+cwd = "vue-app"
+command = "pnpm"
+args = ["install"]
+
+[tasks.dev]
+dependencies = ["install", "leptodon-tailwind"]
+cwd = "vue-app"
+command = "pnpm"
+args = ["dev"]
+
+[tasks.build]
+dependencies = ["install", "leptodon-tailwind"]
+cwd = "vue-app"
+command = "pnpm"
+args = ["build"]
+
+[tasks.serve]
+dependencies = ["build"]
+cwd = "vue-app"
+command = "pnpm"
+args = ["preview"]

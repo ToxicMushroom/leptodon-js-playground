@@ -1,0 +1,27 @@
+[package]
+name = "rust-wasm-lib"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Size-optimised release build
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+
+[dependencies]
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["HtmlElement"] }
+wasm-bindgen = "=0.2.127"
+console_error_panic_hook = "0.1.7"
+
+leptodon = { git = "https://github.com/ToxicMushroom/leptodon.git", features = ["csr"] }
+leptos = { version = "0.8.23", features = ["csr"] }
+
+serde = { version = "1.0.229", features = ["derive"] }
+serde-wasm-bindgen = "0.6.5"
+
+chrono = "0.4.45"

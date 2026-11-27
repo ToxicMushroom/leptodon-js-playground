@@ -33,3 +33,13 @@ dependencies = ["build"]
 cwd = "vue-app"
 command = "pnpm"
 args = ["preview"]
+
+[tasks.build-plain-wasm]
+command = "wasm-pack"
+args = ["build", "rust-wasm-lib", "--target", "web", "--release", "--no-pack", "--out-dir", "../plain-app/pkg"]
+
+[tasks.serve-plain]
+dependencies = ["build-plain-wasm"]
+command = "pnpx"
+cwd = "plain-app"
+args = ["serve"]

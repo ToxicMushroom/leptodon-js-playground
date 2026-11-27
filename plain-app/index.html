@@ -1,0 +1,54 @@
+<html>
+  <head>
+    <title>Plain JS + Leptodon</title>
+
+    <!-- Runtime tailwind for ease of use.. -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "selector",
+        theme: {
+          extend: {
+            // leptodon colors
+            colors: {
+              "oa-blue-lighter": "#5bb8dc",
+              "oa-blue": "#32a6d3",
+              "oa-blue-darker": "#00729c",
+              "oa-red": "#e52323",
+              "oa-red-darker": "#be1717",
+              "oa-gray": "#e6e6e6",
+              "oa-gray-mid": "#d6d6d6",
+              "oa-gray-darker": "#c3c3c3",
+              success: "var(--success)",
+              "success-soft": "var(--success-soft)",
+              warning: "var(--warning)",
+              "warning-soft": "var(--warning-soft)",
+              danger: "var(--danger)",
+              "danger-soft": "var(--danger-soft)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <main class="mx-auto max-w-xl space-y-6 p-8">
+      <h1 class="text-2xl font-bold">Leptodon DatePicker</h1>
+
+      <section class="space-y-2 rounded-lg border border-gray-200 p-4">
+        <h2 class="font-semibold">Rendered by Leptos (WASM)</h2>
+        <div id="picker-host">Loading Leptodon...</div>
+      </section>
+
+      <section class="space-y-3 rounded-lg border border-gray-200 p-4">
+        <h2 class="font-semibold">Rendered by plain JS</h2>
+        <p>
+          Bound value:
+          <strong id="js-value" data-testid="js-value">none</strong>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
